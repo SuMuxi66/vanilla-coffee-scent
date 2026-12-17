@@ -1,22 +1,13 @@
-"""Emit a kitchen vanilla-coffee room scent recipe."""
+import os
 
-from pathlib import Path
+ENTRY = """Velvet Espresso - room scent only
+You need: 500 ml water, 3 tbsp whole coffee beans, 1 split vanilla pod (or 2 tsp extract), 1 tbsp dark brown sugar, 1 cinnamon stick, 3 cardamom pods, a strip of orange peel, a pinch of salt.
+1. Crack the beans once with a pan base - broken, not ground.
+2. Everything into a small pot; bring just to a simmer, never a boil.
+3. Lowest heat, lid ajar, 45-60 minutes; if the level falls by a third, add hot water, never cold.
+4. Stir in 1 tsp cocoa at the end, rest 10 minutes, and stand the pot near (not on) a radiator or doorway draft.
+Scent: cashmere and espresso - roasted beans up front, vanilla melting through the middle, orange and cardamom keeping it from turning sweet. Refresh next day with 250 ml water; discard after two uses."""
 
-TEXT = """Hotel Lobby Simmer Pot (room scent only)
-500g water, 30g cracked coffee beans, 1 split vanilla pod (or 5g extract), 20g brown sugar, 2g cocoa, 1 cinnamon stick, 3 strips orange peel, pinch of salt.
-1. Toast beans in a dry pan 60 seconds until glossy; this blooms the roast without bitterness.
-2. Add everything else, bring just to a simmer, then hold at the lowest heat, uncovered.
-3. Top up with hot water hourly; never let it boil dry. Strain, refrigerate, reuse twice.
-Scent: warm espresso crema under vanilla custard, with cocoa depth and a bright orange lift — plush, not sweet-shop."""
-
-
-def main() -> None:
-    assert 1 <= len(TEXT) <= 800
-    destination = Path("/output/entry.txt")
-    destination.parent.mkdir(parents=True, exist_ok=True)
-    destination.write_text(TEXT + "\n", encoding="utf-8")
-    destination.chmod(0o644)
-
-
-if __name__ == "__main__":
-    main()
+os.makedirs("/output", exist_ok=True)
+with open("/output/entry.txt", "w", encoding="utf-8") as f:
+    f.write(ENTRY)
